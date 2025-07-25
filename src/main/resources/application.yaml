@@ -1,0 +1,93 @@
+#spring:
+#  application:
+#    name: mp
+#  datasource:
+#    url: jdbc:mysql://localhost:3306/spring
+#    username: root
+#    password: 123456
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#  mybatis-plus:
+#    congiguration:
+#      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+#
+#  knife4j:
+#    enable: true
+#    production: false # 生产环境务必改为true
+#    setting:
+#      language: zh-CN
+#      enableSwaggerModels: true
+#      enableDocumentManage: true
+#    openapi:
+#        title: "用户管理接口文档"
+#        description: "用户管理接口文档"
+#        version: "1.0"
+#        group:
+#          default:
+#            group-name: default
+#            api-rule: package
+#            api-rule-resources:
+#              - com.xs.mp.controller
+#      # 基础认证配置（可选）
+#    basic:
+#        enable: false
+#        username: "root"
+#        password: "123456"
+spring:
+  application:
+    name: mp
+  datasource:
+#    student:
+      url: jdbc:mysql://localhost:3306/finance?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf-8
+      username: root
+      password: 123456
+      driver-class-name: com.mysql.cj.jdbc.Driver
+#    finance:
+#      url: jdbc:mysql://localhost:3306/finance?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf-8
+#      username: root
+#      password: 123456
+#      driver-class-name: com.mysql.cj.jdbc.Driver
+  mybatis-plus:
+    configuration:
+      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    global-config:
+      db-config:
+        id-type: auto  # 主键生成策略
+        logic-delete-field: deleted  # 逻辑删除字段
+        logic-not-delete-value: 0    # 未删除值
+        logic-delete-value: 1        # 删除值
+
+knife4j:
+  enable: true
+  production: false  # 生产环境务必改为true
+  setting:
+    language: zh-CN
+    enable-swagger-models: true
+    enable-document-manage: true
+    enable-version: true
+    enable-author: true
+    enable-footer: false
+  # OpenAPI 3.0 配置
+#  openapi:
+#    title: 用户管理接口文档
+#    description: 用户管理接口文档
+#    version: 1.0.0
+#    contact:
+#      name: 开发者
+#      email: developer@example.com
+#    license:
+#      name: Apache 2.0
+#      url: https://www.apache.org/licenses/LICENSE-2.0
+#    servers:
+#      - url: http://localhost:8080
+#        description: 本地开发环境
+#      - url: https://api.example.com
+#        description: 生产环境
+  # 分组配置
+#  group-configs:
+#    - group-name: default
+#      base-package: com.xs.mp.controller
+  # 基础认证配置
+  basic:
+    enable: true  # 开启Basic认证
+    username: admin  # 建议不要使用root
+    password: 12345678  # 建议使用更强密码
