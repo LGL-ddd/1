@@ -137,4 +137,13 @@ public class StudentController {
             @Parameter(description = "扣减金额", required = true) @PathVariable("money") Integer money) {
         studentService.deductFee(id, money);
     }
+
+    @Operation(summary = "查询所有学生接口")
+    @GetMapping
+    public List<StudentVo> queryAllStudents() {
+        // 1. 查询所有用户po
+        List<Student> students = studentService.list(); // 使用MyBatis Plus的list()方法查询所有
+        // 2. 把PO列表拷贝到VO列表
+        return BeanUtil.copyToList(students, StudentVo.class);
+    }
 }

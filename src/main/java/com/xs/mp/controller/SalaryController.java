@@ -18,6 +18,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -71,5 +72,45 @@ public class SalaryController {
                 .map(s -> BeanUtil.copyProperties(s, SalaryVo.class))
                 .collect(Collectors.toList());
         return ResponseEntity.ok(voList);
+    }
+
+    @Operation(summary = "根据年月查询所有员工工资条")
+    @GetMapping("/month/{yearMonth}")
+    public ResponseEntity<?> getSalaryByMonth(
+            @Parameter(description = "年月，格式为 yyyy-MM", example = "2024-05", required = true)
+            @PathVariable String yearMonth) {
+
+        try {
+            // 1. 使用MyBatis Plus的Wrapper构建查询条件
+            List<Salary> salaryList = salaryMapper.selectList(
+                    Wrappers.lambdaQuery(Salary.class)
+                            .eq(Salary::getYearMonth, yearMonth) // 匹配年月
+                            .orderByAsc(Salary::getEmployeeId)   // 按员工ID排序
+            );
+
+            // 2. 如果查询结果为空，返回友好提示
+            if (salaryList.isEmpty()) {
+                Map<String, Object> response = new HashMap<>();
+                response.put("status", 200);
+                response.put("message", yearMonth + "月份暂无工资记录");
+                response.put("data", Collections.emptyList());
+                return ResponseEntity.ok(response);
+            }
+
+            // 3. 将Salary实体列表转换为SalaryVo视图对象列表
+            List<SalaryVo> voList = salaryList.stream()
+                    .map(salary -> BeanUtil.copyProperties(salary, SalaryVo.class))
+                    .collect(Collectors.toList());
+
+            // 4. 返回查询结果
+            return ResponseEntity.ok(voList);
+
+        } catch (Exception e) {
+            // 5. 异常处理
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("status", 500);
+            errorResponse.put("message", "查询失败: " + e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
+        }
     }
 }
