@@ -29,6 +29,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/salary")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "*") // 允许前端源访问该Controller下的所有接口
 public class SalaryController {
 
     private final SalaryService salaryService;
@@ -37,11 +38,18 @@ public class SalaryController {
 
     @Operation(summary = "新增员工接口")  // 替换原来的 @ApiOperation
     @PostMapping("/employee/add")
-    public void saveEmployee(
+    public ResponseEntity<String> saveEmployee(
             @Parameter(description = "员工表单数据") @RequestBody EmployeeDTO employeeDTO) {
         // 添加 @RequestBody
         Employee employee = BeanUtil.copyProperties(employeeDTO, Employee.class);
-        employeeService.save(employee);
+        if (employee.getIdCard() == null) {        employeeService.save(employee);
+        }else{
+            Map<String, Object> errorResponse = new HashMap<>();
+            errorResponse.put("status", 404);
+            errorResponse.put("message", "员工已存在");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(errorResponse.toString());
+        }
+        return ResponseEntity.ok("员工添加成功");
     }
 
     @Operation(summary = "录入工资并计算社保与个税")
@@ -52,8 +60,8 @@ public class SalaryController {
     }
 
     @Operation(summary = "查询员工工资记录")
-    @GetMapping("/calculate/{employeeId}")
-    public ResponseEntity<?> list(@PathVariable Integer employeeId) {
+    @GetMapping("/calculate")
+    public ResponseEntity<?> list(@RequestParam Integer employeeId) {
 
         // 1. 检查员工是否存在
         if (salaryService.getById(employeeId) == null) {
