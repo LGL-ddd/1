@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xs.mp.mapper.SalaryManagementMapper">
+    <sql id="Base_Column_List">
+        id, employee_id, name, department, position,
+        base_salary, performance_salary, meal_allowance,
+        communication_allowance, transportation_allowance,
+        deduction_amount, deduction_reason, social_security,
+        housing_fund, gross_salary, income_tax, net_salary,
+        payment_date, created_at, updated_at
+    </sql>
+    <update id="update">
+        update salary_management
+        <set>
+            <if test="baseSalary != null">
+                base_salary = #{baseSalary},
+            </if>
+            <if test="performanceSalary != null">
+                performance_salary = #{performanceSalary},
+            </if>
+            <if test="mealAllowance != null">
+                meal_allowance = #{mealAllowance},
+            </if>
+            <if test="communicationAllowance != null">
+                communication_allowance = #{communicationAllowance},
+            </if>
+            <if test="transportationAllowance != null">
+                transportation_allowance = #{transportationAllowance},
+            </if>
+            <if test="deductionAmount != null">
+                deduction_amount = #{deductionAmount},
+            </if>
+            <if test="deductionReason != null">
+                deduction_reason = #{deductionReason},
+            </if>
+            <if test="socialSecurity != null">
+                social_security = #{socialSecurity},
+            </if>
+            <if test="housingFund != null">
+                housing_fund = #{housingFund},
+            </if>
+
+            <if test="paymentDate != null">
+                payment_date = #{paymentDate}
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+
+    <select id="findByEmployeeId" resultType="com.xs.mp.domain.po.SalaryManagement">
+        SELECT
+        * FROM salary_management
+        WHERE employee_id = #{employeeId}
+    </select>
+</mapper>
