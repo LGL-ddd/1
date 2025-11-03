@@ -27,4 +27,11 @@ public class Salary {
 
     @TableField("net_salary")
     private BigDecimal netSalary;
+
+    private BigDecimal deductions;
+    @TableField("deduction_remark")
+    private String deductionRemark;
+    @TableField("gross_salary")
+    private BigDecimal grossSalary;
+
 }

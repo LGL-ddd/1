@@ -16,4 +16,8 @@ public class SalaryInputDTO {
     private BigDecimal bonus;
     @Schema(description = "员工补贴")
     private BigDecimal allowance;
+    @Schema(description = "扣款")
+    private BigDecimal deductions;
+    @Schema(description = "扣款说明")
+    private String deductionRemark;
 }

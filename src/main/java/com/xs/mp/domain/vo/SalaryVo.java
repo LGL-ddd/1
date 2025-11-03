@@ -27,6 +27,12 @@ public class SalaryVo {
     private BigDecimal tax;
     @Schema(description = "实发工资", example = "20000")
     private BigDecimal netSalary;
+    @Schema(description = "扣款", example = "3000")
+    private BigDecimal deductions;
+    @Schema(description = "扣款说明", example = "迟到")
+    private String deductionRemark;
+    @Schema(description = "税前工资", example = "20000")
+    private BigDecimal grossSalary;
 
 
 }

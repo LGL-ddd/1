@@ -1,6 +1,7 @@
 package com.xs.mp.controller;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.log.Log;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.xs.mp.domain.dto.EmployeeDTO;
 import com.xs.mp.domain.dto.SalaryInputDTO;
@@ -14,6 +15,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -25,6 +27,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 
+@Slf4j
 @Tag(name = "员工工资接口")
 @RestController
 @RequestMapping("/salary")
@@ -40,9 +43,10 @@ public class SalaryController {
     @PostMapping("/employee/add")
     public ResponseEntity<String> saveEmployee(
             @Parameter(description = "员工表单数据") @RequestBody EmployeeDTO employeeDTO) {
+        log.info("新增员工：{}", employeeDTO);
         // 添加 @RequestBody
         Employee employee = BeanUtil.copyProperties(employeeDTO, Employee.class);
-        if (employee.getIdCard() == null) {        employeeService.save(employee);
+        if (employeeService.getById(employee.getId()) == null) {        employeeService.save(employee);
         }else{
             Map<String, Object> errorResponse = new HashMap<>();
             errorResponse.put("status", 404);

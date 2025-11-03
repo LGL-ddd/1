@@ -44,12 +44,13 @@ public class SalaryServiceImp extends ServiceImpl<SalaryMapper,Salary> implement
         BigDecimal baseSalary = employee.getBaseSalary(); // 基本工资来源于员工表
         BigDecimal bonus = Optional.ofNullable(dto.getBonus()).orElse(BigDecimal.ZERO); // 奖金
         BigDecimal allowance = Optional.ofNullable(dto.getAllowance()).orElse(BigDecimal.ZERO); // 补贴
+        BigDecimal deductions = Optional.ofNullable(dto.getDeductions()).orElse(BigDecimal.ZERO);
 
         // 3. 计算社保（根据社保配置和工资基数）
         BigDecimal insurance = calculateInsurance(baseSalary);
 
-        // 4. 计算应纳税所得额 = 工资总额 - 社保 - 起征点(5000元)
-        BigDecimal taxableIncome = baseSalary.add(bonus).add(allowance).subtract(insurance).subtract(BigDecimal.valueOf(5000));
+        // 4. 计算应纳税所得额 = 工资总额 - 社保 - 起征点(5000元) - 扣款
+        BigDecimal taxableIncome = baseSalary.add(bonus).add(allowance).subtract(insurance).subtract(BigDecimal.valueOf(5000)).subtract(deductions);
         if (taxableIncome.compareTo(BigDecimal.ZERO) < 0) {
             taxableIncome = BigDecimal.ZERO;
         }
@@ -70,6 +71,9 @@ public class SalaryServiceImp extends ServiceImpl<SalaryMapper,Salary> implement
         salary.setInsurance(insurance);
         salary.setTax(tax);
         salary.setNetSalary(netSalary);
+        salary.setDeductions(deductions);
+        salary.setDeductionRemark(dto.getDeductionRemark());
+        salary.setGrossSalary(netSalary.add(tax).subtract(deductions));
 
         // 插入工资表
         salaryMapper.insert(salary);
